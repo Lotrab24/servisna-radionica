@@ -1,16 +1,29 @@
 import DeviceRow from "./DeviceRow"
+import SortableHeader from "./SortableHeader"
 
-export default function DeviceTable({ devices }) {
+const COLUMNS = [
+  { key: "brand", label: "Proizvođač" },
+  { key: "model", label: "Model" },
+  { key: "typeName", label: "Vrsta" },
+  { key: "serialNumber", label: "Serijski broj" },
+  { key: "clientName", label: "Klijent" },
+]
+
+export default function DeviceTable({ devices, sort, onSort }) {
   return (
     <div className="table-responsive">
       <table className="table table-hover align-middle">
         <thead>
           <tr>
-            <th scope="col">Proizvođač</th>
-            <th scope="col">Model</th>
-            <th scope="col">Vrsta</th>
-            <th scope="col">Serijski broj</th>
-            <th scope="col">Klijent</th>
+            {COLUMNS.map((column) => (
+              <SortableHeader
+                key={column.key}
+                column={column.key}
+                label={column.label}
+                sort={sort}
+                onSort={onSort}
+              />
+            ))}
           </tr>
         </thead>
         <tbody>
